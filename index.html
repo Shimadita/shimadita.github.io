@@ -987,6 +987,52 @@ figure.zoomable:hover figcaption { border-color: var(--red); color: var(--red-br
   #about .about-pillars, #about .about-skills { grid-template-columns: 1fr; }
   #about .about-skills { gap: 26px; }
 }
+
+/* ---------- v23: OniJack as flagship ---------- */
+.flagship { position: relative; border: 2px solid var(--red); background: var(--surface); box-shadow: 0 0 0 1px var(--red-dark), 0 18px 60px rgba(214, 31, 38, .18); margin-top: 18px; }
+.flagship-tag { position: absolute; top: -15px; left: 28px; z-index: 3; background: var(--red); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; padding: 6px 14px; }
+.flagship-main { display: grid; grid-template-columns: 1.2fr 1fr; }
+.flagship-media { position: relative; overflow: hidden; min-height: 470px; background: #000; display: block; }
+.flagship-media img { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .6s; }
+.flagship-media img.backdrop { object-fit: cover; filter: blur(22px) brightness(.45) saturate(1.2); transform: scale(1.15); }
+.flagship-media img.fit { object-fit: contain; padding: 28px; }
+.flagship-media:hover img.fit { transform: scale(1.03); }
+.flagship-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 70%, var(--surface)); pointer-events: none; }
+.flagship-body { padding: 48px 44px 40px; display: flex; flex-direction: column; justify-content: center; }
+.flagship-body h3 { font-size: 3.6rem; margin: 14px 0 6px; line-height: 1; }
+.flagship-body h3 a { color: var(--text); }
+.flagship-body h3 a:hover { color: var(--red-bright); }
+.flagship-body .tagline { color: var(--red-bright); font-family: var(--font-display); font-weight: 600; margin-bottom: 16px; font-size: 1.1rem; }
+.flagship-body p { color: var(--muted); margin-bottom: 26px; }
+.flagship-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.flagship-facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--red-dark); }
+.flagship-facts > div { padding: 18px 24px; border-right: 1px solid var(--line); }
+.flagship-facts > div:last-child { border-right: 0; }
+.flagship-facts small { display: block; font-family: var(--font-display); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--red-bright); margin-bottom: 4px; }
+.flagship-facts span { color: var(--text); }
+.more-head { margin: 72px 0 22px; display: flex; align-items: center; gap: 18px; }
+.more-head h3 { font-family: var(--font-body); font-weight: normal; text-transform: uppercase; letter-spacing: .22em; font-size: 1rem; color: var(--muted); white-space: nowrap; margin: 0; }
+.more-head::after { content: ""; flex: 1; height: 1px; background: var(--line-strong); }
+.grid.grid-3 { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grid-3 .card-body { padding: 22px; }
+.grid-3 .card-body h3 { font-size: 1.9rem; }
+.grid-3 .card-body p { font-size: .93rem; }
+@media (max-width: 1100px) {
+  .grid.grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .flagship-main { grid-template-columns: 1fr; }
+  .flagship-media { min-height: 240px; }
+  .flagship-media::after { background: linear-gradient(180deg, transparent 70%, var(--surface)); }
+  .flagship-body { padding: 30px 24px; }
+  .flagship-body h3 { font-size: 2.6rem; }
+  .flagship-facts { grid-template-columns: repeat(2, 1fr); }
+  .flagship-facts > div:nth-child(2) { border-right: 0; }
+  .flagship-facts > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 640px) {
+  .grid.grid-3 { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -1070,51 +1116,59 @@ figure.zoomable:hover figcaption { border-color: var(--red); color: var(--red-br
         <p data-es="Cada proyecto incluye mi rol exacto, las decisiones de diseño que tomé y cómo se juega.">Each project breaks down my exact role, the design decisions I made and how it plays.</p>
       </div>
 
-      <!-- Featured: OniJack -->
-      <a href="onijack.html" class="featured reveal">
-        <div class="featured-media">
-          <img class="backdrop" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4881110/bb4878fdf57ba69825e16d346a2eb72ded2ce2fc/header.jpg" alt="" aria-hidden="true" loading="lazy" />
-          <img class="fit" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4881110/bb4878fdf57ba69825e16d346a2eb72ded2ce2fc/header.jpg" alt="OniJack key art" loading="lazy" />
-        </div>
-        <div class="featured-body">
-          <span class="flag" data-es="★ Ganador Global Game Jam 2026 · Próximamente en Steam">★ Global Game Jam 2026 winner · Coming to Steam</span>
-          <h3>OniJack</h3>
-          <div class="tagline" data-es="Un roguelike de blackjack contra un demonio enmascarado.">A blackjack roguelike against a masked demon.</div>
-          <p data-es="Te juegas la vida en una partida de blackjack contra un oni que hace trampas. Ganó la Global Game Jam y ahora va camino de Steam. Fui su <strong>director de diseño</strong> y me encargué de todas las fases del diseño: gameplay, jefes, rondas malditas, economía, 16 objetos y la IA del oni. En la OWN Valencia 2026 lo probaron decenas de jugadores y rediseñé parte del juego a partir de lo que vi.">
-            You bet your life at a blackjack table against an oni who cheats. It won Global Game Jam and is now heading to Steam. As its <strong>Design Director</strong> I owned every phase of the design: gameplay, bosses, cursed rounds, economy, 16 items and the oni's AI. At Valencia OWN 2026 dozens of players tried it, and I redesigned parts of the game based on what I saw.</p>
-          <div class="meta-row">
-            <span class="chip hot" data-es="Director de diseño">Design Director</span>
-            <span class="chip">Roguelike</span>
-            <span class="chip" data-es="Juego de cartas">Card game</span>
-            <span class="chip">Unity</span>
-            <span class="chip">Playtesting</span>
-            <span class="chip">Team NRFT</span>
+      <!-- Flagship: OniJack -->
+      <article class="flagship reveal">
+        <div class="flagship-tag" data-es="Proyecto principal">Main project</div>
+        <div class="flagship-main">
+          <a href="onijack.html" class="flagship-media" aria-label="OniJack case study">
+            <img class="backdrop" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4881110/bb4878fdf57ba69825e16d346a2eb72ded2ce2fc/header.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <img class="fit" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4881110/bb4878fdf57ba69825e16d346a2eb72ded2ce2fc/header.jpg" alt="OniJack key art" loading="lazy" />
+          </a>
+          <div class="flagship-body">
+            <span class="flag" data-es="★ Ganador Global Game Jam 2026 · Próximamente en Steam">★ Global Game Jam 2026 winner · Coming to Steam</span>
+            <h3><a href="onijack.html">OniJack</a></h3>
+            <div class="tagline" data-es="Un roguelike de blackjack contra un demonio enmascarado.">A blackjack roguelike against a masked demon.</div>
+            <p data-es="Te juegas la vida en una partida de blackjack contra un oni que hace trampas. Ganó la Global Game Jam y ahora va camino de Steam. Fui su <strong>director de diseño</strong> y me encargué de todas las fases del diseño: gameplay, jefes, rondas malditas, economía, 16 objetos y la IA del oni. En la OWN Valencia 2026 lo probaron decenas de jugadores y rediseñé parte del juego a partir de lo que vi.">
+              You bet your life at a blackjack table against an oni who cheats. It won Global Game Jam and is now heading to Steam. As its <strong>Design Director</strong> I owned every phase of the design: gameplay, bosses, cursed rounds, economy, 16 items and the oni's AI. At Valencia OWN 2026 dozens of players tried it, and I redesigned parts of the game based on what I saw.</p>
+            <div class="flagship-ctas">
+              <a href="onijack.html" class="btn btn-primary" data-es="Ver caso de estudio">View case study</a>
+              <a href="https://store.steampowered.com/app/4881110/OniJack/" target="_blank" rel="noopener" class="btn btn-ghost" data-es="Añadir a deseados en Steam">Wishlist on Steam</a>
+            </div>
           </div>
-          <span class="link-arrow"><span data-es="Ver caso de estudio">View case study</span> <span class="arr">→</span></span>
         </div>
-      </a>
+        <div class="flagship-facts">
+          <div><small data-es="Rol">Role</small><span data-es="Director de diseño">Design Director</span></div>
+          <div><small data-es="Origen">Origin</small><span data-es="Ganador Global Game Jam 2026">Global Game Jam 2026 winner</span></div>
+          <div><small data-es="Playtesting">Playtesting</small><span>Valencia OWN 2026</span></div>
+          <div><small data-es="Lanzamiento">Release</small><span>Steam · 2027</span></div>
+        </div>
+      </article>
 
-      <!-- Featured: Felp Wanted -->
-      <a href="felpwanted.html" class="featured reverse reveal">
-        <div class="featured-media">
-          <img src="felpwanted-cover.jpg" alt="Felp Wanted key art" loading="lazy" />
-        </div>
-        <div class="featured-body">
-          <span class="flag" data-es="★ Ganador · Florida Game Fest 2026">★ Winner · Florida Game Fest 2026</span>
-          <h3>Felp Wanted</h3>
-          <div class="tagline" data-es="Terror psicológico en VR: decide quién entra… y quién no es humano.">VR psychological horror: decide who gets in — and who isn't human.</div>
-          <p data-es="Desde una cabina de control de acceso revisas tarjetas, comparas fotos con la cámara y sellas en verde o rojo. Diseñé todas las interacciones con los NPCs y los documentos que entregan, incluidas las pistas que delatan a los infiltrados.">
-            From an access-control booth you check ID cards, compare photos against the CCTV feed and stamp green or red. I designed every NPC interaction and the documents they hand over — including the tells that give impostors away.</p>
-          <div class="meta-row">
-            <span class="chip hot" data-es="Diseño de NPCs y documentos">NPC &amp; Document Design</span>
-            <span class="chip">VR</span>
-            <span class="chip" data-es="Terror">Horror</span>
+      <div class="more-head reveal">
+        <h3 data-es="Más proyectos">More projects</h3>
+      </div>
+
+      <div class="grid grid-3">
+        <!-- Felp Wanted -->
+        <a href="felpwanted.html" class="card reveal">
+          <div class="card-media">
+            <img src="felpwanted-cover.jpg" alt="Felp Wanted key art" loading="lazy" />
+            <div class="award">★ <span data-es="Ganador · Florida Game Fest 2026">Winner · Florida Game Fest 2026</span></div>
           </div>
-          <span class="link-arrow"><span data-es="Ver caso de estudio">View case study</span> <span class="arr">→</span></span>
-        </div>
-      </a>
+          <div class="card-body">
+            <h3>Felp Wanted</h3>
+            <div class="tagline" data-es="Terror psicológico en VR: decide quién entra… y quién no es humano.">VR psychological horror: decide who gets in, and who isn't human.</div>
+            <p data-es="Desde una cabina de control de acceso revisas tarjetas, comparas fotos con la cámara y sellas en verde o rojo. Diseñé todas las interacciones con los NPCs y los documentos que entregan, incluidas las pistas que delatan a los infiltrados.">
+              From an access-control booth you check ID cards, compare photos against the CCTV feed and stamp green or red. I designed every NPC interaction and the documents they hand over, including the tells that give impostors away.</p>
+            <div class="meta-row">
+              <span class="chip hot" data-es="Diseño de NPCs y documentos">NPC &amp; Document Design</span>
+              <span class="chip">VR</span>
+              <span class="chip" data-es="Terror">Horror</span>
+            </div>
+            <span class="link-arrow"><span data-es="Ver caso de estudio">View case study</span> <span class="arr">→</span></span>
+          </div>
+        </a>
 
-      <div class="grid">
         <!-- Lobstar -->
         <a href="lobstar.html" class="card reveal">
           <div class="card-media">
